@@ -1181,6 +1181,11 @@ export default {
 
             <!-- Cards -->
             <div class="resource-cards-container mt-2">
+                <div v-if="!isSearching && isStudyListEmpty"
+                    class="alert alert-warning study-list-alert" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill alert-icon"></i> {{
+                        $t('no_result_found') }}
+                </div>
                 <StudyItem v-for="studyId in studiesIds" :key="studyId" :id="'studyItem-' + studyId" :studyId="studyId"
                     v-observe-visibility="{ callback: visibilityChanged, once: true }" @deletedStudy="onDeletedStudy">
                 </StudyItem>
