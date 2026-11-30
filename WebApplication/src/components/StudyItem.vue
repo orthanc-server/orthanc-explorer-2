@@ -293,7 +293,7 @@ export default {
         </tbody>
         <div v-else-if="loaded && isMobileNarrow" class="mobile-resource-card d-flex flex-column gap-1"
             :class="{ 'expanded': expanded, 'selected': isSelected }">
-            <div class="resource-card card mb-2" @click="expanded = !expanded" style="cursor: pointer">
+            <div class="resource-card card mb-2" style="cursor: pointer">
                 <div class="card-body p-0">
                     <div class="d-flex">
                         <div
@@ -301,7 +301,7 @@ export default {
                             <input class="form-check-input" type="checkbox" :checked="isSelected"
                                 :indeterminate="isPartialySelected" @click.stop="clickedSelect">
                         </div>
-                        <div class="resource-card-info flex-grow-1">
+                        <div class="resource-card-info flex-grow-1" @click="expanded = !expanded">
                             <div class="resource-card-line-1">
                                 <div class="field-w-50">{{ formattedPatientName }}</div>
                                 <div class="field-w-25">{{ study.PatientMainDicomTags.PatientID }}</div>
@@ -409,5 +409,17 @@ export default {
 .td-pdf-icon {
     padding: 0;
     /* to maximize click space for the icon */
+}
+
+/* enlarge the tappable area of the quick-action icons to the full parent div:
+   each icon span fills its parent, so the viewer icon and the pdf report icon
+   split it in two halves when both are present, and the viewer icon takes the
+   full width when there is no pdf report icon */
+.resource-card .resource-card-icons-right>span {
+    padding: 0;
+    margin: -0.5rem 0;
+    flex: 1 1 0;
+    display: flex;
+    align-self: stretch;
 }
 </style>
