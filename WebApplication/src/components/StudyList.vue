@@ -319,7 +319,7 @@ export default {
         async multiLabelsFilterLabelsConstraint(newValue, oldValue) {
             if (!this.updatingFilterUi) {
                 if (this.isSearchAsYouTypeEnabled) {
-                    if (multiLabelsFilterLabelsConstraint == 'None') {
+                    if (this.multiLabelsFilterLabelsConstraint == 'None') {
                         await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: [], constraint: this.multiLabelsFilterLabelsConstraint });
                     } else {
                         await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: this.filterLabels, constraint: this.multiLabelsFilterLabelsConstraint });
@@ -916,10 +916,11 @@ export default {
                 }
             }
         },
-        onMultiLabelsFilterChanged(newValues) {
+        async onMultiLabelsFilterChanged(newValues) {
             if (!this.updatingFilterUi) {
                 this.filterLabels = newValues;
                 if (this.isSearchAsYouTypeEnabled) {
+                    await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: this.filterLabels, constraint: this.multiLabelsFilterLabelsConstraint });
                     this.updateUrlNoReload();
                     this.reloadStudyList();
                 }
@@ -1133,31 +1134,34 @@ export default {
             <!-- Mobile Labels Bar (if enabled) -->
             <div v-if="isMultiLabelsFilterVisible"
                 class="mobile-labels-filter d-flex align-items-center justify-content-between my-2 p-2 rounded">
-                <!-- Left side: Title and Radios -->
-                <div class="d-flex flex-column me-3" style="min-width: 80px;">
-                    <div class="text-light mb-1 text-center" style="font-size: 1rem;">{{
+                <div class="mobile-labels-filter-constraints d-flex flex-column me-3" style="min-width: 80px;">
+                    <div class="mb-1 text-center">{{
                         $t('labels.study_details_title') ||
                         'Labels' }}</div>
                     <div class="d-flex align-items-center justify-content-center">
                         <div class="form-check form-check-inline m-0 p-0 me-3 d-flex align-items-center">
-                            <input class="form-check-input m-0 me-1" type="radio" name="mobileMultiLabelsFilter"
-                                value="All" v-model="multiLabelsFilterLabelsConstraint"
-                                style="width: 14px; height: 14px;">
-                            <label class="form-check-label text-light m-0" style="font-size: 0.9rem;">{{
-                                $t('labels.filter_labels_constraint_all') || 'All' }}</label>
+                            <input class="form-check-input m-0 me-1" type="radio" name="mobileMultiLabelsFilterAll"
+                                value="All" v-model="multiLabelsFilterLabelsConstraint">
+                            <label class="form-check-label m-0">{{
+                                $t('labels.filter_labels_constraint_all') }}</label>
                         </div>
-                        <div class="form-check form-check-inline m-0 p-0 d-flex align-items-center">
-                            <input class="form-check-input m-0 me-1" type="radio" name="mobileMultiLabelsFilter"
-                                value="Any" v-model="multiLabelsFilterLabelsConstraint"
-                                style="width: 14px; height: 14px;">
-                            <label class="form-check-label text-light m-0" style="font-size: 0.9rem;">{{
-                                $t('labels.filter_labels_constraint_any') || 'Any' }}</label>
+                        <div class="form-check form-check-inline m-0 p-0 me-3 d-flex align-items-center">
+                            <input class="form-check-input m-0 me-1" type="radio" name="mobileMultiLabelsFilterAny"
+                                value="Any" v-model="multiLabelsFilterLabelsConstraint">
+                            <label class="form-check-label m-0">{{
+                                $t('labels.filter_labels_constraint_any') }}</label>
+                        </div>
+                        <div class="form-check form-check-inline m-0 p-0 me-3 d-flex align-items-center">
+                            <input class="form-check-input m-0 me-1" type="radio" name="mobileMultiLabelsFilterWithoutLabels"
+                                value="Any" v-model="multiLabelsFilterLabelsConstraint">
+                            <label class="form-check-label m-0" >{{
+                                $t('labels.studies_without_labels') }}</label>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right side: Dropdown -->
-                <div class="flex-grow-1">
+                <div class="flex-grow-1 mt-2">
                     <LabelsEditor id="multiLabelsFilterMobile" :labels="filterLabels" :key="multiLabelsComponentKey"
                         :studyId="null" @labelsUpdated="onMultiLabelsFilterChanged" :showTitle="false" :isFilter="true">
                     </LabelsEditor>
@@ -1517,6 +1521,18 @@ button.form-control.study-list-filter {
 .mobile-labels-filter {
     background-color: var(--study-odd-bg-color, #2b3035);
     border: 1px solid var(--bs-border-color);
+}
+
+/* When the screen is too narrow, stack the radio buttons above the labels dropdown */
+@media (max-width: 480px) {
+    .mobile-labels-filter {
+        flex-wrap: wrap;
+    }
+
+    .mobile-labels-filter .mobile-labels-filter-constraints {
+        flex: 0 0 100%;
+        margin-right: 0;
+    }
 }
 
 
