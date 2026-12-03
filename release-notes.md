@@ -1,3 +1,10 @@
+Pending changes
+===============
+
+Changes:
+- Completed the Russian translations
+
+
 1.15.1 (2026-11-05)
 ==================
 
