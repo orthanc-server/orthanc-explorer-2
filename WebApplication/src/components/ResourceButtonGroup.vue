@@ -298,7 +298,22 @@ export default {
                 this.messageBus.emit("show-toast", {"message": customButton.StartMessage, "type": "info"});
             }
 
-            await response;
+            response = (await response).data;
+            
+            let toastType = "info";
+            let message = null;
+            if (response.Status) {
+                message = response.Message || "completed";
+
+                if (response.Status == "Success") {
+                    toastType = "success";
+                } else {
+                    toastType = "danger";
+                }
+
+                this.messageBus.emit("show-toast", {"message": message, "type": toastType});
+            }
+
             if (customButton.Refresh) {
                 await this.$store.dispatch('labels/refresh');
                 if (this.resourceLevel == 'study') {

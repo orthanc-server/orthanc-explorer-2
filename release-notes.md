@@ -1,10 +1,18 @@
 Pending changes
 ===============
 
-Fixes:
-- Fix #130 [Unable to delete a bulk selection with multiple series](https://github.com/orthanc-server/orthanc-explorer-2/issues/130)
 Changes:
 - Completed the Russian translations
+- Custom Buttons actions can now return a json response like
+  ```
+  {
+    "Status" : "Success/Failure",
+    "Message": "Message to be displayed in a toast when the action is complete"
+  }
+  ```
+
+Fixes:
+- Fix #130 [Unable to delete a bulk selection with multiple series](https://github.com/orthanc-server/orthanc-explorer-2/issues/130)
 
 1.15.1 (2026-11-05)
 ==================
