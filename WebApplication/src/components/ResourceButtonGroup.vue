@@ -97,7 +97,7 @@ export default {
         },
         deleteResource(event) {
             if (this.resourceLevel == 'bulk') {
-                if (this.system.ApiVersion < 33) {// a new syntax has been introduced in 1.13.0
+                if (this.system.ApiVersion < 31) {// a new syntax has been introduced in 1.13.0
                     api.deleteResourcesPre1_13('Study', this.resourcesOrthancId)
                     .then(() => {
                         window.location.reload();
@@ -380,7 +380,7 @@ export default {
                     return false;
                 }
 
-                if (this.system.ApiVersion < 33) {// a new syntax has been introduced in 1.13.0
+                if (this.system.ApiVersion < 31) {// a new syntax has been introduced in 1.13.0
                     return this.hasStudyOnlyBulkSelection;
                 } else {
                     return true;
