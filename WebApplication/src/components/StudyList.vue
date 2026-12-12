@@ -356,7 +356,7 @@ export default {
         async multiLabelsFilterLabelsConstraint(newValue, oldValue) {
             if (!this.updatingFilterUi) {
                 if (this.isSearchAsYouTypeEnabled) {
-                    if (multiLabelsFilterLabelsConstraint == 'None') {
+                    if (this.multiLabelsFilterLabelsConstraint == 'None') {
                         await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: [], constraint: this.multiLabelsFilterLabelsConstraint });
                     } else {
                         await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: this.filterLabels, constraint: this.multiLabelsFilterLabelsConstraint });
@@ -1006,10 +1006,11 @@ export default {
                 }
             }
         },
-        onMultiLabelsFilterChanged(newValues) {
+        async onMultiLabelsFilterChanged(newValues) {
             if (!this.updatingFilterUi) {
                 this.filterLabels = newValues;
                 if (this.isSearchAsYouTypeEnabled) {
+                    await this.$store.dispatch('studies/updateLabelFilterNoReload', { labels: this.filterLabels, constraint: this.multiLabelsFilterLabelsConstraint });
                     this.updateUrlNoReload();
                     this.reloadStudyList();
                 }

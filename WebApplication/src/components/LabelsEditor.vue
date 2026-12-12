@@ -3,6 +3,7 @@ import { mapState, mapGetters } from "vuex"
 import api from "../orthancApi";
 import Tags from "bootstrap5-tags/tags.js"
 import LabelHelpers from "../helpers/label-helpers"
+import _ from "lodash"
 import { nextTick } from 'vue'
 
 
@@ -108,7 +109,9 @@ export default {
                         setTimeout(() => { this.$store.dispatch('labels/refresh') }, 100);
                     }
                 } else { // bulk-selection or multi-label filter
-                    this.$emit("labelsUpdated", newValue);
+                    if (!_.isEqual(newValue, oldValue)) {
+                        this.$emit("labelsUpdated", newValue);
+                    }
                 }
             },
             deep: true
