@@ -1,5 +1,5 @@
-Pending changes
-===============
+1.15.2 (2026-12-12)
+==================
 
 Changes:
 - Completed the Russian translations
