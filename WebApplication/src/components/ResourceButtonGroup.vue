@@ -363,6 +363,15 @@ export default {
                 return this.resourceOrthancId;
             }
         },
+        isFullyDisabled() {
+            if (this.hasBulkSelection && this.resourceLevel != 'bulk') {  
+                // Disable the resource specfic buttons (e.g at Study or Series level) when there is an active bulk selection
+                //   to avoid e.g. clicking on the Study delete button while a user has only selected a few series of the study;
+                //   the user is then forced to use the bulk selection buttons.
+                return true;
+            }
+            return false;
+        },
         hasSendTo() {
             return this.studiesSourceType == SourceType.LOCAL_ORTHANC && this.uiOptions.EnableSendTo &&
                 (this.hasSendToDicomWeb || this.hasSendToPeers || this.hasSendToDicomModalities || this.hasSendToPeersWithTransfer);
@@ -913,7 +922,7 @@ export default {
 </script>
 
 <template>
-    <div>
+    <div :class="{ 'fully-disabled': isFullyDisabled }">
         <div class="custom-button-group">
             <span v-for="viewer in uiOptions.ViewersOrdering" :key="viewer">
                 <TokenLinkButton v-if="viewer == 'meddream' && hasMedDreamViewerButton"
@@ -1228,6 +1237,13 @@ export default {
 </template>
 
 <style>
+.fully-disabled button,
+.fully-disabled a {
+    pointer-events: none;
+    background-color: #6c757d;
+    opacity: 0.65;
+}
+
 .custom-button:disabled {
     pointer-events: none;
     background-color: #6c757d;
