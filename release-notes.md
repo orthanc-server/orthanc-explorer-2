@@ -2,7 +2,7 @@ Pending changes
 ===============
 
 Changes:
-- Completed the Spanish translations
+- Updated the Spanish translations
 
 
 1.15.2 (2026-12-12)
