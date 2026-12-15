@@ -138,7 +138,7 @@
         "column_title_progress": "Progreso",
         "column_title_status": "Estado",
         "column_title_type": "Tipo",
-        "side_bar_title": "Todos los trabajos",
+        "side_bar_title": "Todas las tareas",
         "title_resources": "Recursos"
     },
     "labels": {
@@ -213,7 +213,7 @@
         "validate_select_patient": "Valida y elige el paciente al que se adjuntará este estudio.",
         "warning_create_new_study_from_series_html": "Ya existe un paciente con el mismo ID del paciente, pero con otras etiquetas. ¿Quieres usar los valores existentes de PatientName, PatientSex y PatientBirthDate?"
     },
-    "my_jobs": "Mis trabajos",
+    "my_jobs": "Mis tareas",
     "no_modalities": "Ninguno",
     "no_result_found": "¡No se encontraron resultados!",
     "not_showing_all_results": "No se muestran todos los resultados. Debes afinar tus criterios de búsqueda. ",
@@ -224,7 +224,7 @@
     "plugin": "Complemento",
     "plugins": {
         "delayed_deletion": {
-            "pending_files_count": "Complemento de eliminación diferido: archivos por eliminar"
+            "pending_files_count": "Complemento de eliminación diferida: archivos por eliminar"
         },
         "advanced_storage": {
             "pending_deletion_files_count": "Almacenamiento avanzado, eliminación diferida: archivos por eliminar"
