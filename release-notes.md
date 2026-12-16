@@ -4,6 +4,9 @@ Pending changes
 Changes:
 - Updated the Spanish translations
 
+Fixes:
+- Fix the jobs page failing to display if a `DicomWebStowClient` job was missing its `Content.Resources`.
+
 
 1.15.2 (2026-12-12)
 ==================
