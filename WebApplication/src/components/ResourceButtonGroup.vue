@@ -97,7 +97,7 @@ export default {
         },
         deleteResource(event) {
             if (this.resourceLevel == 'bulk') {
-                if (this.system.ApiVersion < 33) {// a new syntax has been introduced in 1.13.0
+                if (this.system.ApiVersion < 31) {// a new syntax has been introduced in 1.13.0
                     api.deleteResourcesPre1_13('Study', this.resourcesOrthancId)
                     .then(() => {
                         window.location.reload();
@@ -298,7 +298,22 @@ export default {
                 this.messageBus.emit("show-toast", {"message": customButton.StartMessage, "type": "info"});
             }
 
-            await response;
+            response = (await response).data;
+            
+            let toastType = "info";
+            let message = null;
+            if (response.Status) {
+                message = response.Message || "completed";
+
+                if (response.Status == "Success") {
+                    toastType = "success";
+                } else {
+                    toastType = "danger";
+                }
+
+                this.messageBus.emit("show-toast", {"message": message, "type": toastType});
+            }
+
             if (customButton.Refresh) {
                 await this.$store.dispatch('labels/refresh');
                 if (this.resourceLevel == 'study') {
@@ -348,6 +363,15 @@ export default {
                 return this.resourceOrthancId;
             }
         },
+        isFullyDisabled() {
+            if (this.hasBulkSelection && this.resourceLevel != 'bulk') {  
+                // Disable the resource specfic buttons (e.g at Study or Series level) when there is an active bulk selection
+                //   to avoid e.g. clicking on the Study delete button while a user has only selected a few series of the study;
+                //   the user is then forced to use the bulk selection buttons.
+                return true;
+            }
+            return false;
+        },
         hasSendTo() {
             return this.studiesSourceType == SourceType.LOCAL_ORTHANC && this.uiOptions.EnableSendTo &&
                 (this.hasSendToDicomWeb || this.hasSendToPeers || this.hasSendToDicomModalities || this.hasSendToPeersWithTransfer);
@@ -380,7 +404,7 @@ export default {
                     return false;
                 }
 
-                if (this.system.ApiVersion < 33) {// a new syntax has been introduced in 1.13.0
+                if (this.system.ApiVersion < 31) {// a new syntax has been introduced in 1.13.0
                     return this.hasStudyOnlyBulkSelection;
                 } else {
                     return true;
@@ -898,7 +922,7 @@ export default {
 </script>
 
 <template>
-    <div class="resource-button-group">
+    <div class="resource-button-group" :class="{ 'fully-disabled': isFullyDisabled }">
         <div class="custom-button-group">
             <span v-for="viewer in uiOptions.ViewersOrdering" :key="viewer">
                 <TokenLinkButton v-if="viewer == 'meddream' && hasMedDreamViewerButton"
@@ -1215,6 +1239,13 @@ export default {
 <style>
 .resource-button-group {
     text-align: left;
+}
+
+.fully-disabled button,
+.fully-disabled a {
+    pointer-events: none;
+    background-color: #6c757d;
+    opacity: 0.65;
 }
 
 .custom-button:disabled {

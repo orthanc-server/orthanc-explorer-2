@@ -1,3 +1,34 @@
+Pending changes
+===============
+
+Changes:
+- Updated the Spanish translations
+
+Fixes:
+- Fix the jobs page failing to display if a `DicomWebStowClient` job was missing its `Content.Resources`.
+
+
+1.15.2 (2026-12-12)
+==================
+
+Changes:
+- Completed the Russian translations
+- Custom Buttons actions can now return a json response like
+  ```
+  {
+    "Status" : "Success/Failure",
+    "Message": "Message to be displayed in a toast when the action is complete"
+  }
+  ```
+- Disable the resource specfic buttons (e.g at Study or Series level) when there is an active bulk selection
+  to avoid e.g. clicking on the Study delete button while a user has only selected a few series of the study;
+  the user is then forced to use the bulk selection buttons.
+
+Fixes:
+- Fix #130 [Unable to delete a bulk selection with multiple series](https://github.com/orthanc-server/orthanc-explorer-2/issues/130)
+- Fix #131 [CustomButton: Refresh after a POST does not display a new series that has been created](https://github.com/orthanc-server/orthanc-explorer-2/issues/131)
+
+
 1.15.1 (2026-11-05)
 ==================
 

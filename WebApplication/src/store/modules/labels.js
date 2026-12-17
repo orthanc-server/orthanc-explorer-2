@@ -1,5 +1,6 @@
 import api from "../../orthancApi"
 import store from "../../store"
+import _ from "lodash"
 
 
 ///////////////////////////// STATE
@@ -36,7 +37,9 @@ const mutations = {
 const actions = {
     async refresh({ commit }) {
         const allLabels = await api.loadAllLabels();
-        commit('setLabels', { allLabels: allLabels });
+        if (!_.isEqual(allLabels, store.state.labels.allLabels)) {
+            commit('setLabels', { allLabels: allLabels });
+        }
 
         let showStudiesWithoutLabels = false;
         let hasAccessToAllLabels = true;

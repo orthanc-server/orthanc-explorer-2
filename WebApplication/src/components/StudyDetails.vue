@@ -28,6 +28,7 @@ export default {
     async created() {
         this.allLabelsLocalCopy = await api.loadAllLabels();
         this.messageBus.on('added-series-to-study-' + this.studyId, this.reloadSeriesList);
+        this.messageBus.on('study-updated-' + this.studyId, this.reloadSeriesList);
     },
     async mounted() {
         this.samePatientStudiesCount = (await api.getSamePatientStudies(this.patientMainDicomTags, this.uiOptions.ShowSamePatientStudiesFilter, false)).length;

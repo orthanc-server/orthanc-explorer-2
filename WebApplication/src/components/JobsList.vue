@@ -259,7 +259,7 @@ export default {
                             <JobItemDetail v-if="isInError(job)" title="Details" :value="job.ErrorDetails" isError="true"></JobItemDetail>
                             <JobItemResources :resources="job.Content.Resources"></JobItemResources>
                         </td>
-                        <td v-else-if="job.Type == 'DicomWebStowClient'" colspan="2" class="text-start job-details">
+                        <td v-else-if="job.Type == 'DicomWebStowClient' && job.Content.Resources" colspan="2" class="text-start job-details">
                             <JobItemDetail title="Target server" :value="job.Content.Server"></JobItemDetail>
                             <JobItemDetail v-if="isInError(job)" title="Error" :value="job.Content.FunctionErrorDescription" isError="true"></JobItemDetail>
                             <JobItemDetail v-if="isInError(job)" title="Details" :value="job.Content.FunctionErrorDetails" isError="true"></JobItemDetail>
