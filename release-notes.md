@@ -3,6 +3,7 @@ Pending changes
 
 Changes:
 - Updated the Spanish translations
+- Completed the Italian translations
 
 
 1.15.2 (2026-12-12)
