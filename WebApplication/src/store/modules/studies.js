@@ -37,6 +37,24 @@ function insert_wildcards(initialValue) {
     return finalValue.replaceAll('**', '');
 }
 
+function sort_remote_studies(studies, orderByFilters) {
+    // remote modalities/servers can not order their answers -> order them here.
+    const orders = orderByFilters.filter(o => o['Type'] == 'DicomTag');
+
+    // note: for remote studies, MainDicomTags contains the tags from all levels
+    const getValue = (study, tagName) => String(study['MainDicomTags'][tagName] ?? "");
+
+    return [...studies].sort((a, b) => {
+        for (const order of orders) {
+            const result = getValue(a, order['Key']).localeCompare(getValue(b, order['Key']));
+            if (result != 0) {
+                return order['Direction'] == 'DESC' ? -result : result;
+            }
+        }
+        return 0;
+    });
+}
+
 async function get_studies_shared(context, append) {
     const commit = context.commit;
     const state = context.state;
@@ -95,6 +113,7 @@ async function get_studies_shared(context, append) {
 
             // copy the tags in MainDicomTags, ... to have a common study structure between local and remote studies
             studies = remoteStudies.map(s => { return { "MainDicomTags": s, "PatientMainDicomTags": s, "RequestedTags": s, "ID": s["StudyInstanceUID"] } });
+            studies = sort_remote_studies(studies, state.orderByFilters);
             isComplete = true; // no pagination on remote modalities/servers
         }
 
@@ -184,6 +203,10 @@ const mutations = {
         state.studiesIds.push(...studiesIds);
         state.studies.push(...studies);
         state.isStudiesComplete = isComplete;
+    },
+    sortRemoteStudies(state) {
+        state.studies = sort_remote_studies(state.studies, state.orderByFilters);
+        state.studiesIds = state.studies.map(s => s['ID']);
     },
     addStudy(state, { studyId, study }) {
         if (!state.studiesIds.includes(studyId)) {
@@ -280,6 +303,9 @@ const actions = {
         this.dispatch('studies/reloadFilteredStudies');
     },
 
+    async sortRemoteStudies({ commit }) {
+        commit('sortRemoteStudies');
+    },
     async updateSource({ commit }, payload) {
         const sourceType = payload['source-type'];
         const remoteSource = payload['remote-source'];
