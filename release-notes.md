@@ -4,6 +4,7 @@ Pending changes
 Changes:
 - Updated the Spanish translations
 - Completed the Italian translations
+- Completed the Hungarian translations and fixed a few incorrect terms
 
 
 1.15.2 (2026-12-12)
