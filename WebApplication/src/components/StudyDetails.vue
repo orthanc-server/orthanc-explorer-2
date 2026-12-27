@@ -75,9 +75,9 @@ export default {
             for (let tag of this.uiOptions.ShowSamePatientStudiesFilter) {
                 if (tag in this.patientMainDicomTags) {
                     if (["PatientBirthDate"].indexOf(tag) >= 0) {
-                        filters.push(tag + "=" + this.patientMainDicomTags[tag] + "");
+                        filters.push(tag + "=" + encodeURIComponent(this.patientMainDicomTags[tag]));
                     } else {
-                        filters.push(tag + "=\"" + this.patientMainDicomTags[tag] + "\"");
+                        filters.push(tag + "=" + encodeURIComponent("\"" + this.patientMainDicomTags[tag] + "\""));
                     }
                 }
             }
