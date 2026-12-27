@@ -120,10 +120,14 @@ export default {
                 for (const vv of v) {
                     if (typeof vv === 'string') {
                         if (vv.indexOf('{') != -1) {
-                            output[k].push(await this.replaceResourceTagsInStringWithTokens(v, patientMainDicomTags, studyMainDicomTags, seriesMainDicomTags, instanceTags, resourceId, resourceLevel, selectedResourcesIds, selectedResourcesDicomIds));
+                            output[k].push(await this.replaceResourceTagsInStringWithTokens(vv, patientMainDicomTags, studyMainDicomTags, seriesMainDicomTags, instanceTags, resourceId, resourceLevel, selectedResourcesIds, selectedResourcesDicomIds));
                         } else {
-                            output[k].push(v);
+                            output[k].push(vv);
                         }
+                    } else if (vv !== null && typeof vv === 'object' && !Array.isArray(vv)) {
+                        output[k].push(await this.replaceResourceTagsInJson(vv, patientMainDicomTags, studyMainDicomTags, seriesMainDicomTags, instanceTags, resourceId, resourceLevel, selectedResourcesIds, selectedResourcesDicomIds));
+                    } else {
+                        output[k].push(vv);
                     }
                 }
             } else if (typeof v === 'object') {
