@@ -5,6 +5,8 @@ import pytest
 import pathlib
 import time
 import re
+import requests
+from urllib.parse import urljoin
 
 here = pathlib.Path(__file__).parent.resolve()
 
@@ -20,7 +22,18 @@ ORTHANC_CONFIG = {
     "OrthancExplorer2": {
         "UiOptions": {
             "StudyListSearchMode": "search-as-you-type",
-            "StudyListSearchAsYouTypeDelay": 100
+            "StudyListSearchAsYouTypeDelay": 100,
+            "StudyListColumns": [
+                "PatientBirthDate",
+                "PatientName",
+                "PatientID",
+                "OtherPatientIDs",
+                "StudyDescription",
+                "StudyDate",
+                "modalities",
+                "AccessionNumber",
+                "seriesAndInstancesCount"
+            ]
         }
     }
 }
@@ -90,4 +103,17 @@ def test_modify_utf8(page: Page, orthanc_api: OrthancApiClient):
         assert "UTF-8林建和" in get_texts_from_first_collapsed_study(page)
 
 
+def test_patient_level_tag_in_custom_column(page: Page, orthanc_api: OrthancApiClient, orthanc_url):
+    orthanc_api.delete_all_content()
 
+    requests.post(urljoin(orthanc_url, "/tools/create-dicom"), json={
+        "Tags": {
+            "PatientID": "TEST_OTHER_IDS",
+            "PatientName": "Test^OtherIds",
+            "OtherPatientIDs": "OTHER-1234"
+        }
+    }).raise_for_status()
+
+    page.goto('/ui/app/filtered-studies?PatientID=TEST_OTHER_IDS')
+    expect(get_collapsed_studies(page)).to_have_count(1, timeout=2000)
+    expect(get_collapsed_studies(page).first).to_contain_text("OTHER-1234")
