@@ -262,7 +262,7 @@
 
             // The modalities to display in the Modalities filter dropdown in the Study List
             "ModalitiesFilter": [
-                "CR", "CT", "DOC", "DR", "DX", "KO", "MG", "MR", "NM", "OT", "PR", "PT", "PX", "RTDOSE", "RTSTRUCT", "RTPLAN", "SEG", "SR", "US", "XA", "XC"
+                "CR", "CT", "DOC", "DR", "DX", "IO", "KO", "MG", "MR", "NM", "OT", "PR", "PT", "PX", "RTDOSE", "RTSTRUCT", "RTPLAN", "SEG", "SR", "US", "XA", "XC"
             ],
 
             // The ordered list of columns to display in the worklists table.
