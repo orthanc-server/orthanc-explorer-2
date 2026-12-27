@@ -431,7 +431,8 @@ export default {
             }
         },
         isOrderable(tagName) {
-            if (this.sourceType != SourceType.LOCAL_ORTHANC || !this.hasExtendedFind) {
+            // local studies are ordered by Orthanc (this requires ExtendedFind), remote studies are ordered in the browser
+            if (this.sourceType == SourceType.LOCAL_ORTHANC && !this.hasExtendedFind) {
                 return false;
             }
 
@@ -462,7 +463,12 @@ export default {
             // remove all DICOM Tag orders and insert this one as the first one
             this.filterOrderBy = [o].concat(this.filterOrderBy.filter(i => i['Type'] != 'DicomTag'));
 
-            this._updateOrderBy(true);
+            if (this.sourceType == SourceType.LOCAL_ORTHANC) {
+                this._updateOrderBy(true);
+            } else { // no need to query the remote source again
+                this._updateOrderBy(false);
+                this.$store.dispatch('studies/sortRemoteStudies');
+            }
         },
         clearModalityFilter() {
             // console.log("StudyList: clearModalityFilter", this.updatingFilterUi);
