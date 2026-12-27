@@ -93,6 +93,10 @@ export default {
             this.study = this.studies.filter(s => s["ID"] == this.studyId)[0];
             // console.log("StudyItem: study reloaded ", this.study.Labels);
         },
+        genericTagValue(tagName) {
+            // the patient level tags (e.g. OtherPatientIDs) are not in the study MainDicomTags
+            return this.study.MainDicomTags[tagName] ?? this.study.PatientMainDicomTags[tagName];
+        },
         async clickedSelect() {
             await this.$store.dispatch('selection/selectStudy', { studyId: this.studyId, isSelected: !this.isSelected }); // this.selected is the value before the click
         }
@@ -259,7 +263,8 @@ export default {
                 <span v-else-if="columnTag == 'seriesAndInstancesCount'" data-bs-toggle="tooltip"
                     v-bind:title="seriesAndInstancesCount">{{ seriesAndInstancesCount }}
                 </span>
-                <span v-else>{{ study.MainDicomTags[columnTag] }}
+                <span v-else data-bs-toggle="tooltip" v-bind:title="genericTagValue(columnTag)">{{
+                    genericTagValue(columnTag) }}
                 </span>
             </td>
         </tr>
