@@ -33,8 +33,9 @@ function insert_wildcards(initialValue) {
     // '"filter'  -> filter*  (a double quote means "no wildcard")
     // 'filter"'  -> *filter  (a double quote means "no wildcard")
     // '"filter"' -> filter  (= exact match)
-    let finalValue = '*' + initialValue.replaceAll('"', '*') + '*';
-    return finalValue.replaceAll('**', '');
+    // wildcards that are already in the initial value are kept: 'filter*' -> *filter*
+    let finalValue = ('*' + initialValue + '*').replace(/^\*"/, '').replace(/"\*$/, '');
+    return finalValue.replaceAll('"', '*').replace(/\*+/g, '*');
 }
 
 async function get_studies_shared(context, append) {
