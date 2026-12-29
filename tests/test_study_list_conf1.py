@@ -40,6 +40,13 @@ def test_search_study_list(page: Page, orthanc_api: OrthancApiClient):
     page.locator("#filter-PatientName").fill("Arn")
     expect(get_collapsed_studies(page)).to_have_count(0, timeout=2000)
 
+    # wildcards entered by the user
+    for name in ["Tes*", "*est", "*es*"]:
+        page.locator("#filter-PatientName").fill("Arn")
+        expect(get_collapsed_studies(page)).to_have_count(0, timeout=2000)
+        page.locator("#filter-PatientName").fill(name)
+        expect(get_collapsed_studies(page)).to_have_count(1, timeout=2000)
+
     # open study list from URL (with PatientName)
     page.goto('/ui/app/filtered-studies?PatientName=Test&order-by=Metadata,LastUpdate,DESC')
     expect(page.locator("#filter-PatientName")).to_have_value("Test")
